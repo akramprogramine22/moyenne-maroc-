@@ -1,0 +1,643 @@
+
+/* ===== الألوان والإعدادات العامة ===== */
+:root {
+    --primary: #173b67;
+    --primary-light: #245b91;
+    --accent: #16a6a1;
+    --background: #eef3f8;
+    --surface: #ffffff;
+    --border: #d5e0ec;
+    --text: #26384d;
+    --muted: #718096;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* ===== رأس الموقع ===== */
+header {
+    padding: 22px 15px;
+    border: 2px solid var(--accent);
+    border-radius: 15px;
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    box-shadow: 0 5px 18px rgba(23, 59, 103, 0.08);
+}
+
+header h1 {
+    color: var(--primary);
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* ===== البطاقات ===== */
+.container,
+.welcome {
+    background: var(--surface);
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(23, 59, 103, 0.08);
+}
+
+.welcome {
+    max-width: 550px;
+}
+
+h1 {
+    color: var(--primary);
+}
+
+h2 {
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 17px;
+    color: var(--primary-light);
+    margin-top: 25px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+/* ===== القوائم ===== */
+select {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fbfdff;
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+select:hover {
+    border-color: var(--accent);
+}
+
+select:focus,
+.matiere input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.13);
+}
+
+/* ===== الأزرار ===== */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 16px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(22, 166, 161, 0.2);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ===== المواد والنقط ===== */
+.matiere {
+    width: 100%;
+    max-width: 430px;
+    margin: 18px auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 11px;
+    transition: 0.2s;
+}
+
+.matiere:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(23, 59, 103, 0.07);
+}
+
+.matiere label {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.matiere input[type="number"] {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    font-size: 16px;
+    background: white;
+    color: var(--text);
+}
+
+/* ===== النتيجة ===== */
+#resultat {
+    color: var(--primary);
+    margin-top: 25px;
+    padding: 15px;
+    font-size: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f4f8fc;
+}
+
+/* ===== نافذة النتيجة ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(15, 30, 50, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 22px;
+    border: 2px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 40px #00000035;
+    animation: apparition 0.4s ease;
+}
+
+.emoji-resultat {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+#moyenneResultat {
+    font-size: 38px;
+    margin: 20px 0;
+    color: var(--primary);
+}
+
+#messageResultat {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ===== أسفل الصفحة ===== */
+footer {
+    padding: 20px;
+    color: var(--muted);
+}
+
+/* ===== الحركة ===== */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== الهاتف ===== */
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding-top: 20px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .container,
+    .welcome {
+        padding: 23px 15px;
+        margin: 15px auto;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    button,
+    select {
+        font-size: 15px;
+    }
+
+    #moyenneResultat {
+        font-size: 32px;
+    }
+}
+
+/* ===== التصميم الاحترافي للصفحة الرئيسية ===== */
+
+.main-header {
+    max-width: 900px;
+    margin: 20px auto 35px;
+    padding: 25px;
+    background: white;
+    border: 2px solid #16a6a1;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(23, 59, 103, 0.08);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #173b67;
+}
+
+.home-main {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.hero {
+    padding: 25px 15px;
+}
+
+.welcome-label {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    color: #173b67;
+    background: #e5f7f5;
+    border: 2px solid #16a6a1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    color: #173b67;
+    font-size: 36px;
+    line-height: 1.4;
+}
+
+.hero h1 span {
+    color: #16a6a1;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 15px auto 25px;
+    color: #718096;
+}
+
+/* بطاقات المميزات */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 750px;
+    margin: 30px auto;
+}
+
+.feature {
+    padding: 20px 10px;
+    background: white;
+    border: 1px solid #d5e0ec;
+    border-bottom: 4px solid #16a6a1;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(23, 59, 103, 0.06);
+    transition: 0.25s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(23, 59, 103, 0.12);
+}
+
+.feature span {
+    font-size: 30px;
+}
+
+.feature p {
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #173b67;
+}
+
+/* بطاقة الاختيارات */
+.welcome {
+    border: 2px solid #d5e0ec;
+    border-top: 5px solid #16a6a1;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(23, 59, 103, 0.09);
+}
+
+.welcome form {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.welcome form label,
+.label-langue {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #173b67;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.welcome form select {
+    margin-top: 0;
+}
+
+.welcome form button {
+    margin-top: 25px;
+    background: linear-gradient(135deg, #173b67, #16a6a1);
+    border: none;
+    padding: 16px;
+    font-size: 17px;
+}
+
+/* تذييل الموقع */
+.main-footer {
+    max-width: 850px;
+    margin: 40px auto 10px;
+    padding: 15px;
+    border-top: 1px solid #d5e0ec;
+    color: #718096;
+    font-size: 14px;
+}
+
+/* الهاتف */
+@media (max-width: 600px) {
+
+    .main-header {
+        margin: 10px auto 20px;
+        padding: 20px 10px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .welcome-label {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        gap: 12px;
+    }
+
+    .feature {
+        padding: 15px;
+    }
+
+}
+
+/* ===== تنويع ألوان Moyenne Maroc ===== */
+
+/* إطار الترحيب */
+.welcome-label {
+    background: #fff4e8;
+    border-color: #f2a65a;
+    color: #a85b16;
+}
+
+/* العنوان الرئيسي */
+.hero h1 span {
+    color: #16a6a1;
+}
+
+/* البطاقة الأولى: أزرق */
+.feature:nth-child(1) {
+    border-bottom-color: #3986c8;
+    background: #f0f7ff;
+}
+
+/* البطاقة الثانية: برتقالي */
+.feature:nth-child(2) {
+    border-bottom-color: #f2a65a;
+    background: #fff8ed;
+}
+
+/* البطاقة الثالثة: بنفسجي */
+.feature:nth-child(3) {
+    border-bottom-color: #9673ce;
+    background: #f7f2ff;
+}
+
+/* إطار بطاقة الاختيارات */
+.welcome {
+    border-top-color: #f2a65a;
+}
+
+/* عنوان اختيار اللغة */
+.label-langue {
+    color: #168b85;
+}
+
+/* زر البداية */
+.welcome form button {
+    background: linear-gradient(135deg, #173b67, #16a6a1);
+}
+
+/* تأثير الأزرار */
+.welcome form button:hover {
+    background: linear-gradient(135deg, #16a6a1, #f2a65a);
+}
+
+/* إطار رأس الموقع */
+.main-header {
+    border-color: #16a6a1;
+}
+
+/* ===== صفحة إدخال النقط ===== */
+
+.container {
+    max-width: 750px;
+    border: 2px solid #d5e0ec;
+    border-top: 5px solid #16a6a1;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 28px rgba(23, 59, 103, 0.09);
+}
+
+.container h1 {
+    color: #173b67;
+    font-size: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5edf5;
+}
+
+.container h2 {
+    color: #168b85;
+}
+
+.container h3 {
+    display: inline-block;
+    background: #eef7ff;
+    border: 1px solid #b9d7ef;
+    border-radius: 9px;
+    padding: 9px 14px;
+    margin: 8px 5px;
+    color: #245b91;
+}
+
+.container > p {
+    color: #718096;
+    margin: 22px 0;
+}
+
+/* بطاقات المواد */
+.matiere {
+    max-width: 520px;
+    padding: 17px;
+    margin: 16px auto;
+    background: #ffffff;
+    border: 1px solid #d5e0ec;
+    border-left: 5px solid #16a6a1;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(23, 59, 103, 0.05);
+    transition: 0.2s;
+}
+
+.matiere:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(23, 59, 103, 0.1);
+}
+
+.matiere label {
+    font-size: 16px;
+    color: #173b67;
+}
+
+.matiere input[type="number"] {
+    background: #f8fbff;
+    border: 2px solid #d5e0ec;
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 17px;
+    transition: 0.2s;
+}
+
+.matiere input[type="number"]:focus {
+    background: white;
+    border-color: #16a6a1;
+    box-shadow: 0 0 0 3px #16a6a120;
+}
+
+/* زر الحساب */
+.container > button:nth-of-type(1) {
+    background: #168b65;
+    border-color: #168b65;
+}
+
+/* زر الحفظ */
+.container > button:nth-of-type(2) {
+    background: #e99a32;
+    border-color: #e99a32;
+}
+
+/* زر مسح النقط */
+.container > button:nth-of-type(3) {
+    background: #d9534f;
+    border-color: #d9534f;
+}
+
+/* النتيجة */
+#resultat {
+    background: #eef7ff;
+    border: 2px solid #b9d7ef;
+    border-radius: 12px;
+    padding: 16px;
+    color: #173b67;
+    font-size: 22px;
+}
+
+/* نافذة النتيجة */
+.modal-content {
+    border: 2px solid #d5e0ec;
+    border-top: 5px solid #16a6a1;
+}
+
+.modal-content button {
+    background: #173b67;
+    border-color: #173b67;
+}
+
+/* الهاتف */
+@media (max-width: 500px) {
+    .container {
+        padding: 22px 13px;
+    }
+
+    .container h1 {
+        font-size: 25px;
+    }
+
+    .matiere {
+        padding: 14px;
+    }
+
+    .container h3 {
+        font-size: 14px;
+    }
+}

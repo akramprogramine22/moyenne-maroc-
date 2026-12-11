@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moyenne Maroc</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Moyenne Maroc</h1>
+
+        <h2>Calculer ta moyenne</h2>
+
+        <h3>Niveau scolaire : {{ niveau }}</h3>
+        <h3>Filière : {{ filiere }}</h3>
+
+        <p>Entre tes notes sur 20 :</p>
+
+        {% if matieres %}
+            {% for matiere in matieres %}
+                <div class="matiere">
+                    <label>{{ matiere.nom }} (Coef {{ matiere.coef }})</label>
+
+                    <input
+                        type="number"
+                        class="note"
+                        min="0"
+                        max="20"
+                        step="0.01"
+                        placeholder="Ta note"
+                        oninput="calculer(false)"
+                    >
+
+                    <input type="hidden" class="coef" value="{{ matiere.coef }}">
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Les matières de cette filière ne sont pas encore disponibles.</p>
+        {% endif %}
+
+        <button type="button" onclick="calculer(true)">
+            Calculer ma moyenne
+        </button>
+
+        <button type="button" onclick="sauvegarderNotes()">
+            Enregistrer mes notes
+        </button>
+
+        <button type="button" onclick="effacerNotes()">
+            Effacer les notes
+        </button>
+
+        <h2 id="resultat"></h2>
+
+    </div>
+
+    <!-- Fenêtre du résultat -->
+    <div id="fenetreResultat" class="modal">
+        <div class="modal-content">
+
+            <div id="emojiResultat" class="emoji-resultat"></div>
+
+            <h2 id="titreResultat"></h2>
+
+            <h1 id="moyenneResultat"></h1>
+
+            <p id="messageResultat"></p>
+
+            <button type="button" onclick="fermerResultat()">
+                Fermer
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+
+        // Clé unique pour sauvegarder les notes de cette filière
+        const cleNotes = {{ ("mesNotes_" ~ niveau ~ "_" ~ filiere)|tojson }};
+
+        // Calcul de la moyenne
+        function calculer(afficherFenetre = false) {
+
+            let notes = document.querySelectorAll(".note");
+            let coefs = document.querySelectorAll(".coef");
+
+            let total = 0;
+            let totalCoef = 0;
+
+            for (let i = 0; i < notes.length; i++) {
+
+                let valeur = notes[i].value;
+
+                if (valeur === "") {
+                    continue;
+                }
+
+                let note = parseFloat(valeur);
+                let coef = parseFloat(coefs[i].value);
+
+                if (isNaN(note) || note < 0 || note > 20) {
+                    document.getElementById("resultat").innerHTML =
+                        "Entre une note entre 0 et 20 !";
+
+                    return;
+                }
+
+                total += note * coef;
+                totalCoef += coef;
+            }
+
+            if (totalCoef === 0) {
+                document.getElementById("resultat").innerHTML = "";
+                return;
+            }
+
+            let moyenne = total / totalCoef;
+
+            document.getElementById("resultat").textContent =
+                "Ta moyenne est : " + moyenne.toFixed(2) + " / 20";
+
+            // Ouvrir la fenêtre uniquement quand on clique sur Calculer
+            if (!afficherFenetre) {
+                return;
+            }
+
+            let fenetre = document.getElementById("fenetreResultat");
+            let emoji = document.getElementById("emojiResultat");
+            let titre = document.getElementById("titreResultat");
+            let resultat = document.getElementById("moyenneResultat");
+            let message = document.getElementById("messageResultat");
+
+            resultat.textContent = moyenne.toFixed(2) + " / 20";
+
+            if (moyenne >= 10) {
+
+                emoji.textContent = "🎉👏🏆";
+                titre.textContent = "Félicitations !";
+                titre.style.color = "#168348";
+                resultat.style.color = "#168348";
+
+                message.textContent =
+                    "Bravo ! Tu as réussi ! Continue comme ça, tu es sur la bonne voie ! 🌟";
+
+            } else {
+
+                emoji.textContent = "💪❤️🌱";
+                titre.textContent = "Ne baisse pas les bras !";
+                titre.style.color = "#d97706";
+                resultat.style.color = "#d97706";
+
+                message.textContent =
+                    "Ne te décourage pas ! Tu peux faire mieux la prochaine fois. Crois en toi et continue tes efforts ! ❤️";
+            }
+
+            fenetre.style.display = "flex";
+        }
+
+
+        // Enregistrer les notes
+        function sauvegarderNotes() {
+
+            let notes = document.querySelectorAll(".note");
+            let valeurs = [];
+
+            notes.forEach(function(note) {
+                valeurs.push(note.value);
+            });
+
+            localStorage.setItem(cleNotes, JSON.stringify(valeurs));
+
+            alert("Tes notes sont enregistrées !");
+        }
+
+
+        // Récupérer les notes enregistrées
+        window.addEventListener("DOMContentLoaded", function() {
+
+            let notes = document.querySelectorAll(".note");
+            let donnees = localStorage.getItem(cleNotes);
+
+            if (donnees !== null) {
+
+                let valeurs = JSON.parse(donnees);
+
+                notes.forEach(function(note, index) {
+
+                    if (valeurs[index] !== undefined) {
+                        note.value = valeurs[index];
+                    }
+
+                });
+
+                calculer(false);
+            }
+
+        });
+
+
+        // Effacer les notes
+        function effacerNotes() {
+
+            if (confirm("Voulez-vous vraiment effacer toutes les notes ?")) {
+
+                let notes = document.querySelectorAll(".note");
+
+                notes.forEach(function(note) {
+                    note.value = "";
+                });
+
+                localStorage.removeItem(cleNotes);
+
+                document.getElementById("resultat").innerHTML = "";
+
+                fermerResultat();
+
+                alert("Toutes les notes ont été effacées !");
+            }
+        }
+
+
+        // Fermer la fenêtre du résultat
+        function fermerResultat() {
+
+            document.getElementById("fenetreResultat").style.display = "none";
+        }
+
+    </script>
+
+</body>
+</html>

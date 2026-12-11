@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moyenne Maroc</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">🎓 Moyenne Maroc</div>
+        <p>Ton partenaire pour réussir !</p>
+    </header>
+
+    <main class="home-main">
+
+        <section class="hero">
+            <div class="hero-content">
+
+                <span class="welcome-label">
+                    BIENVENUE SUR MOYENNE MAROC
+                </span>
+
+                <h1>
+                    Calcule ta moyenne<br>
+                    <span>en quelques secondes !</span>
+                </h1>
+
+                <p class="hero-description">
+                    Entre tes notes, découvre ta moyenne facilement
+                    et suis tes résultats scolaires.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <span>📚</span>
+                        <p>Tous les niveaux</p>
+                    </div>
+
+                    <div class="feature">
+                        <span>⚡</span>
+                        <p>Calcul rapide</p>
+                    </div>
+
+                    <div class="feature">
+                        <span>💾</span>
+                        <p>Sauvegarde des notes</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="welcome">
+
+            <h2>Commence maintenant 🚀</h2>
+            <p>Choisis ton niveau, ta langue et ta filière.</p>
+
+            <form action="/matieres" method="POST">
+
+                <label for="niveau">Niveau scolaire</label>
+
+                <select name="niveau" id="niveau" required>
+                    <option value="">-- Choisir le niveau --</option>
+                    <option value="Collège">Collège</option>
+                    <option value="Tronc Commun">Tronc Commun</option>
+                    <option value="1ère Bac">1ère Bac</option>
+                    <option value="2ème Bac">2ème Bac</option>
+                </select>
+
+                <h3 class="label-langue">
+                    Langue d'enseignement :
+                </h3>
+
+                <select name="option" id="option" required>
+                    <option value="">-- Choisir l'option --</option>
+                    <option value="Français">Français</option>
+                    <option value="Arabe">العربية</option>
+                </select>
+
+                <label for="filiere" id="labelFiliere" style="display:none;">
+                    Filière
+                </label>
+
+                <select name="filiere" id="filiere" style="display:none;">
+                    <option value="">-- Choisir la filière --</option>
+                </select>
+
+                <button type="submit">Commencer →</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Moyenne Maroc - Tous droits réservés.</p>
+        <p>Créé pour aider les élèves marocains 🎓</p>
+    </footer>
+
+    <script>
+
+        const niveau = document.getElementById("niveau");
+        const filiere = document.getElementById("filiere");
+        const optionLangue = document.getElementById("option");
+        const labelFiliere = document.getElementById("labelFiliere");
+
+        const filieres = {
+
+            "Français": {
+
+                "Tronc Commun": [
+                    "Sciences",
+                    "Lettres"
+                ],
+
+                "1ère Bac": [
+                    "Sciences expérimentales",
+                    "Sciences mathématiques",
+                    "Sciences économiques",
+                    "Sciences de gestion comptable",
+                    "Lettres",
+                    "Sciences humaines",
+                    "Sciences et technologies électriques",
+                    "Sciences et technologies mécaniques",
+                    "Arts appliqués"
+                ],
+
+                "2ème Bac": [
+                    "Sciences physiques",
+                    "Sciences de la vie et de la terre",
+                    "Sciences mathématiques A",
+                    "Sciences mathématiques B",
+                    "Sciences économiques",
+                    "Sciences de gestion comptable",
+                    "Sciences et technologies électriques",
+                    "Sciences et technologies mécaniques",
+                    "Lettres",
+                    "Sciences humaines"
+                ]
+            },
+
+            "Arabe": {
+
+                "Tronc Commun": [
+                    "Sciences",
+                    "Lettres"
+                ],
+
+                "1ère Bac": [
+                    "Sciences expérimentales (Arabe)"
+                ],
+
+                "2ème Bac": [
+                    "العلوم الفيزيائية",
+                    "علوم الحياة والأرض",
+                    "العلوم الرياضية أ",
+                    "العلوم الاقتصادية",
+                    "علوم التدبير المحاسباتي",
+                    "الآداب",
+                    "العلوم الإنسانية"
+                ]
+            }
+        };
+
+        function actualiserFilieres() {
+
+            filiere.innerHTML =
+                '<option value="">-- Choisir la filière --</option>';
+
+            const langue = optionLangue.value;
+            const niveauChoisi = niveau.value;
+
+            const liste = filieres[langue]?.[niveauChoisi] || [];
+
+            liste.forEach(function(nom) {
+
+                let choix = document.createElement("option");
+
+                choix.value = nom;
+                choix.textContent = nom;
+
+                filiere.appendChild(choix);
+
+            });
+
+            if (liste.length > 0) {
+
+                filiere.style.display = "block";
+                filiere.required = true;
+                labelFiliere.style.display = "block";
+
+            } else {
+
+                filiere.style.display = "none";
+                filiere.required = false;
+                labelFiliere.style.display = "none";
+
+            }
+
+        }
+
+        niveau.addEventListener("change", actualiserFilieres);
+        optionLangue.addEventListener("change", actualiserFilieres);
+
+    </script>
+
+</body>
+</html>
